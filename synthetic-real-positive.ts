@@ -1,13 +1,13 @@
 // SYNTHETIC FIXTURE — simulates a real consumer of the removed
-// `ClientSession` API from whatsapp-web.js 1.34.6, for demonstrating the
+// the removed `ClientSession` API from whatsapp-web.js 1.34.6, for demonstrating
 // full DriftGuard pipeline end-to-end. Not real Recepta code.
 //
 // Background: whatsapp-web.js 1.34.7 removed the legacy session-auth
 // surface. The eight removed symbols are `ClientSession`, `LegacySessionAuth`,
-// `WABrowserId`, `WASecretBundle`, `WAToken1`, `WAToken2`,
-// `ClientOptions.session`, and `restartOnAuthFail`. This file uses
+// `WASecretBundle`, `WAToken1`, `WAToken2`,
+// and `restartOnAuthFail`. This file uses
 // `ClientSession` and `LegacySessionAuth` in a way that looks like a real
-// app: store a session, re-instantiate the client from it, and reconnect
+// app: uses RemoteAuth for session state and automatic reconnection
 // after an auth failure.
 
 import { Client, ClientSession, LegacySessionAuth } from 'whatsapp-web.js';
